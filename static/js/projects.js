@@ -91,6 +91,8 @@ function buildStatus(status) {
 	return pill;
 }
 
+const activeMenus = new Set();
+
 function buildOptionsMenu(project, context) {
 	const wrapper = document.createElement('div');
 	wrapper.className = 'options-menu';
@@ -104,13 +106,23 @@ function buildOptionsMenu(project, context) {
 	const panel = document.createElement('div');
 	panel.className = 'options-panel';
 
+	const menuEntry = { wrapper, panel, toggle };
+	activeMenus.add(menuEntry);
+
+	const handleSelect = (action, event) => {
+		action();
+		collapsePanel(panel, toggle);
+		if (event.detail === 0) {
+			toggle.focus();
+		}
+	};
+
 	const backButton = document.createElement('button');
 	backButton.type = 'button';
 	backButton.className = 'back-btn';
 	backButton.textContent = '⬅ Volver al principal';
-	backButton.addEventListener('click', () => {
-		resetPrimary(project, context);
-		collapsePanel(panel, toggle);
+	backButton.addEventListener('click', (event) => {
+		handleSelect(() => resetPrimary(project, context), event);
 	});
 
 	panel.appendChild(backButton);
@@ -119,22 +131,20 @@ function buildOptionsMenu(project, context) {
 		const option = document.createElement('button');
 		option.type = 'button';
 		option.textContent = sub.label;
-		option.addEventListener('click', () => {
-			swapProject(sub, context);
-			collapsePanel(panel, toggle);
+		option.addEventListener('click', (event) => {
+			handleSelect(() => swapProject(sub, context), event);
 		});
 		panel.appendChild(option);
 	});
 
 	toggle.addEventListener('click', (event) => {
 		event.stopPropagation();
-		const isActive = panel.classList.toggle('active');
-		toggle.setAttribute('aria-expanded', String(isActive));
-	});
-
-	document.addEventListener('click', (event) => {
-		if (!wrapper.contains(event.target)) {
-			collapsePanel(panel, toggle);
+		const willOpen = !panel.classList.contains('active');
+		collapseAllPanels(panel);
+		panel.classList.toggle('active', willOpen);
+		toggle.setAttribute('aria-expanded', String(willOpen));
+		if (willOpen) {
+			positionOptionsPanel(panel, toggle);
 		}
 	});
 
@@ -143,6 +153,72 @@ function buildOptionsMenu(project, context) {
 
 	return wrapper;
 }
+
+function positionOptionsPanel(panel, toggle) {
+	const gap = 8;
+	const margin = 8;
+	const toggleRect = toggle.getBoundingClientRect();
+	const panelRect = panel.getBoundingClientRect();
+
+	const preferredLeft = toggleRect.right - panelRect.width;
+	const maxLeft = Math.max(margin, window.innerWidth - panelRect.width - margin);
+	const left = Math.max(margin, Math.min(preferredLeft, maxLeft));
+
+	const spaceBelow = window.innerHeight - toggleRect.bottom - gap - margin;
+	const spaceAbove = toggleRect.top - gap - margin;
+	const openBelow = panelRect.height <= spaceBelow || spaceBelow >= spaceAbove;
+	const top = openBelow
+		? Math.min(toggleRect.bottom + gap, Math.max(margin, window.innerHeight - panelRect.height - margin))
+		: Math.max(margin, toggleRect.top - gap - panelRect.height);
+
+	panel.style.left = `${Math.round(left)}px`;
+	panel.style.top = `${Math.round(top)}px`;
+}
+
+function collapseAllPanels(exceptPanel = null) {
+	activeMenus.forEach(({ panel, toggle }) => {
+		if (panel !== exceptPanel && panel.classList.contains('active')) {
+			collapsePanel(panel, toggle);
+		}
+	});
+}
+
+function syncOpenPanels() {
+	activeMenus.forEach(({ panel, toggle }) => {
+		if (!panel.classList.contains('active')) {
+			return;
+		}
+		const rect = toggle.getBoundingClientRect();
+		if (rect.bottom < 0 || rect.top > window.innerHeight) {
+			collapsePanel(panel, toggle);
+			return;
+		}
+		positionOptionsPanel(panel, toggle);
+	});
+}
+
+document.addEventListener('click', (event) => {
+	activeMenus.forEach(({ wrapper, panel, toggle }) => {
+		if (!wrapper.contains(event.target)) {
+			collapsePanel(panel, toggle);
+		}
+	});
+});
+
+document.addEventListener('keydown', (event) => {
+	if (event.key !== 'Escape') {
+		return;
+	}
+	activeMenus.forEach(({ panel, toggle }) => {
+		if (panel.classList.contains('active')) {
+			collapsePanel(panel, toggle);
+			toggle.focus();
+		}
+	});
+});
+
+window.addEventListener('resize', syncOpenPanels, { passive: true });
+document.addEventListener('scroll', syncOpenPanels, { capture: true, passive: true });
 
 function swapProject(candidate, context) {
 	const { labelEl, rankCell, statusCell, scoreCell } = context;

@@ -87,10 +87,13 @@ table.data-table tr:hover {
 }
 
 .options-menu .options-panel {
-  position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
   min-width: 180px;
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100vh - 1rem);
+  overflow-y: auto;
   background: rgba(26, 26, 48, 0.98);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-sm);
@@ -105,14 +108,24 @@ table.data-table tr:hover {
 }
 
 .options-menu .options-panel button {
+  display: block;
   width: 100%;
   border: none;
   border-radius: 0;
   background: transparent;
+  color: var(--color-primary-contrast);
   padding: 0.65rem 0.9rem;
   text-align: left;
+  white-space: nowrap;
 }
 
-.options-menu .options-panel button:hover {
+.options-menu .options-panel button:hover,
+.options-menu .options-panel button:focus {
   background: rgba(59, 130, 246, 0.24);
+  transform: none;
+}
+
+.options-menu .options-panel button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
 }

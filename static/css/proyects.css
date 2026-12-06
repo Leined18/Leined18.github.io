@@ -29,7 +29,7 @@
   margin-left: 0.25rem;
 }
 
-.projects-page .options-menu button {
+.projects-page .options-menu > button {
   font-size: 1.1rem;
   padding: 0.35rem 0.75rem;
 }
