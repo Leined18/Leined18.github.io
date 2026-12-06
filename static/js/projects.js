@@ -62,12 +62,15 @@ function buildRow(project) {
 	scoreCell.classList.toggle('score-boost', typeof project.score === 'number' && project.score >= 120);
 
 	const labelEl = buildProjectLabel(project);
-	nameCell.appendChild(labelEl);
+	const nameContent = document.createElement('div');
+	nameContent.className = 'project-name-content';
+	nameContent.appendChild(labelEl);
 
 	if (Array.isArray(project.subprojects) && project.subprojects.length > 0) {
-		nameCell.appendChild(buildOptionsMenu(project, { labelEl, rankCell, statusCell, scoreCell }));
+		nameContent.appendChild(buildOptionsMenu(project, { labelEl, rankCell, statusCell, scoreCell }));
 	}
 
+	nameCell.appendChild(nameContent);
 	row.appendChild(nameCell);
 	row.appendChild(rankCell);
 	row.appendChild(statusCell);

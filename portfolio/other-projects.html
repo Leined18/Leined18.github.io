@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Other Projects</title>
+    <title>Otros proyectos</title>
     <link href="../static/css/styles.css" rel="stylesheet">
     <link href="../static/css/pages/portfolio.css" rel="stylesheet">
+    <link href="../static/css/proyects.css" rel="stylesheet">
 </head>
 <body>
     <header class="header-banner">
@@ -16,11 +17,15 @@
     <div data-partial="./header.html" data-role="navigation"></div>
 
     <main class="container-primary">
-        <section class="section-card">
-            <h2>🐱 Other Projects</h2>
-            <p class="center-text">Iniciativas personales y prototipos rápidos que amplían el stack más allá del cursus.</p>
-            <div class="table-shell">
+        <section class="section-card other-projects-page">
+            <div class="projects-intro">
+                <p class="projects-eyebrow">Laboratorio personal</p>
+                <h2>Proyectos paralelos</h2>
+                <p>Iniciativas personales y prototipos que exploran ideas más allá del cursus.</p>
+            </div>
+            <div class="table-shell" role="region" aria-label="Tabla de otros proyectos" tabindex="0">
                 <table class="data-table">
+                    <caption class="visually-hidden">Repositorios y descripciones de otros proyectos</caption>
                     <thead>
                         <tr>
                             <th scope="col">Repositorio</th>
@@ -38,7 +43,7 @@
                         </tr>
                         <tr>
                             <td><a href="https://github.com/Leined18/cards-domain" target="_blank" rel="noopener noreferrer">cards_domain</a></td>
-                            <td>Libreria para gestión de tarjetas generales en Java.</td>
+                            <td>Librería para gestión de tarjetas generales en Java.</td>
                         </tr>
                         <tr>
                             <td><a href="https://github.com/Leined18/user-service" target="_blank" rel="noopener noreferrer">user_service</a></td>

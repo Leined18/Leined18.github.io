@@ -1,17 +1,74 @@
-/* Additional accents for the 42 projects table */
+/* Shared presentation for project tables */
+.projects-intro {
+  max-width: 680px;
+  margin: 0 auto 1.75rem;
+  text-align: center;
+}
+
+.projects-intro h2 {
+  margin: 0.4rem 0 0.65rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.01em;
+}
+
+.projects-intro p:last-child {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.projects-intro .projects-eyebrow {
+  margin: 0;
+  color: #a5b4fc;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.projects-page .section-card,
+.other-projects-page {
+  width: 100%;
+  max-width: 1000px;
+}
+
 .projects-page {
   padding-bottom: 4rem;
 }
 
-.projects-page .section-card {
-  width: min(960px, 94vw);
+.projects-page .data-table {
+  min-width: 680px;
+}
+
+.projects-page .data-table th:first-child {
+  width: 40%;
+}
+
+.projects-page .data-table th:nth-child(2) {
+  width: 16%;
+}
+
+.projects-page .data-table th:nth-child(3),
+.projects-page .data-table th:nth-child(4) {
+  width: 22%;
 }
 
 .projects-page .project-name {
+  text-align: left;
+  vertical-align: middle;
+}
+
+.projects-page .project-name-content {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 0.75rem;
-  justify-content: center;
+  min-width: 0;
+}
+
+.projects-page .project-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .projects-page .project-name a {
@@ -41,4 +98,43 @@
 
 .projects-page .options-panel button.back-btn:hover {
   color: #fde68a;
+}
+
+.other-projects-page .data-table {
+  min-width: 560px;
+}
+
+.other-projects-page .data-table th:first-child {
+  width: 30%;
+}
+
+.other-projects-page .data-table th,
+.other-projects-page .data-table td {
+  text-align: left;
+}
+
+.other-projects-page .data-table td:first-child {
+  font-weight: 600;
+}
+
+.other-projects-page .data-table td:first-child a {
+  color: #c7d2fe;
+}
+
+.other-projects-page .data-table td:first-child a:hover,
+.other-projects-page .data-table td:first-child a:focus-visible {
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .projects-intro {
+    margin-bottom: 1.35rem;
+  }
+
+  .projects-page .data-table th,
+  .projects-page .data-table td,
+  .other-projects-page .data-table th,
+  .other-projects-page .data-table td {
+    padding: 0.85rem 0.9rem;
+  }
 }
