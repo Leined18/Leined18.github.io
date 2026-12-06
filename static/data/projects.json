@@ -144,20 +144,6 @@
         "rank": 5,
         "status": "Completed",
         "score": 0
-      },
-      {
-        "label": "CPP 08",
-        "url": "https://github.com/Leined18/cpp-module-08",
-        "rank": 5,
-        "status": "Completed",
-        "score": 0
-      },
-      {
-        "label": "CPP 09",
-        "url": "https://github.com/Leined18/cpp-module-09",
-        "rank": 5,
-        "status": "Completed",
-        "score": 0
       }
     ]
   },
