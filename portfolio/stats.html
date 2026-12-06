@@ -16,18 +16,48 @@
     <div data-partial="./header.html" data-role="navigation"></div>
 
     <main class="container-primary">
-        <section class="section-card">
-            <form id="userForm" class="form-inline" aria-labelledby="stats-title">
-                <label for="username" class="visually-hidden">Usuario de GitHub</label>
-                <input type="text" id="username" name="username" placeholder="Usuario de GitHub" required>
-                <button type="submit" class="btn-secondary">Ver estadísticas</button>
+        <section class="section-card stats-section">
+            <div class="stats-intro">
+                <p class="stats-eyebrow">Actividad de código abierto</p>
+                <h2 id="stats-title">Resumen de GitHub</h2>
+                <p>Actividad, constancia y lenguajes presentes en los repositorios públicos.</p>
+            </div>
+
+            <form id="userForm" class="stats-form" aria-labelledby="stats-title">
+                <div class="stats-form-field">
+                    <label for="username">Usuario de GitHub</label>
+                    <input type="text" id="username" name="username" value="Leined18" autocomplete="username" maxlength="39" required>
+                </div>
+                <button type="submit" class="btn-secondary">Actualizar estadísticas</button>
             </form>
 
             <div class="stats-grid" id="stats">
-                <h2 id="stats-title">📊 GitHub Stats</h2>
-                <img id="stats-main" src="https://github-readme-stats.vercel.app/api?username=Leined18&theme=tokyonight&show_icons=true&count_private=true" alt="Resumen de GitHub" loading="lazy">
-                <img id="stats-streak" src="https://streak-stats.demolab.com?user=Leined18&theme=tokyonight" alt="Racha de commits" loading="lazy">
-                <img id="stats-langs" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Leined18&theme=tokyonight&layout=compact" alt="Lenguajes más utilizados" loading="lazy">
+                <figure class="stats-card stats-card-wide">
+                    <figcaption>
+                        <h3>Actividad y contribuciones</h3>
+                        <p>Resumen de estadísticas públicas del perfil.</p>
+                    </figcaption>
+                    <img id="stats-main" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Leined18&theme=tokyonight" alt="Estadísticas públicas de GitHub" loading="lazy" decoding="async">
+                    <p class="stats-unavailable" role="status" hidden>Este servicio de estadísticas no está disponible ahora. Inténtalo más tarde.</p>
+                </figure>
+
+                <figure class="stats-card">
+                    <figcaption>
+                        <h3>Racha de contribuciones</h3>
+                        <p>Constancia de actividad en GitHub.</p>
+                    </figcaption>
+                    <img id="stats-streak" src="https://streak-stats.demolab.com?user=Leined18&theme=tokyonight" alt="Racha de contribuciones en GitHub" loading="lazy" decoding="async">
+                    <p class="stats-unavailable" role="status" hidden>Este servicio de estadísticas no está disponible ahora. Inténtalo más tarde.</p>
+                </figure>
+
+                <figure class="stats-card">
+                    <figcaption>
+                        <h3>Lenguajes de los repositorios</h3>
+                        <p>Distribución por lenguaje en los repositorios.</p>
+                    </figcaption>
+                    <img id="stats-langs" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Leined18&theme=tokyonight" alt="Distribución de lenguajes en los repositorios de GitHub" loading="lazy" decoding="async">
+                    <p class="stats-unavailable" role="status" hidden>Este servicio de estadísticas no está disponible ahora. Inténtalo más tarde.</p>
+                </figure>
             </div>
         </section>
     </main>
@@ -37,21 +67,50 @@
     <script src="../static/js/layout.js"></script>
     <script src="../static/js/header.js"></script>
     <script>
-        document.getElementById("userForm").addEventListener("submit", function(e) {
-            e.preventDefault();
+        const statsImages = [
+            {
+                id: "stats-main",
+                url: username => `https://github-profile-summary-cards.vercel.app/api/cards/stats?username=${encodeURIComponent(username)}&theme=tokyonight`
+            },
+            {
+                id: "stats-streak",
+                url: username => `https://streak-stats.demolab.com?user=${encodeURIComponent(username)}&theme=tokyonight`
+            },
+            {
+                id: "stats-langs",
+                url: username => `https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=${encodeURIComponent(username)}&theme=tokyonight`
+            }
+        ];
+
+        statsImages.forEach(({ id }) => {
+            const image = document.getElementById(id);
+            const fallback = image.nextElementSibling;
+
+            image.addEventListener("load", () => {
+                image.hidden = false;
+                fallback.hidden = true;
+            });
+
+            image.addEventListener("error", () => {
+                image.hidden = true;
+                fallback.hidden = false;
+            });
+        });
+
+        document.getElementById("userForm").addEventListener("submit", event => {
+            event.preventDefault();
             const username = document.getElementById("username").value.trim();
 
-            if (!username) return;
+            if (!username) {
+                return;
+            }
 
-            // Actualiza las imágenes con el nuevo usuario
-            document.getElementById("stats-main").src =
-                `https://github-readme-stats.vercel.app/api?username=${username}&theme=tokyonight&show_icons=true&count_private=true`;
-
-            document.getElementById("stats-streak").src =
-                `https://streak-stats.demolab.com?user=${username}&theme=tokyonight`;
-
-            document.getElementById("stats-langs").src =
-                `https://github-readme-stats.vercel.app/api/top-langs/?username=${username}&theme=tokyonight&layout=compact`;
+            statsImages.forEach(({ id, url }) => {
+                const image = document.getElementById(id);
+                image.hidden = false;
+                image.nextElementSibling.hidden = true;
+                image.src = url(username);
+            });
         });
     </script>
 </body>

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Contact Me</title>
+    <title>Contacto | Danpalac</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="../static/css/styles.css" rel="stylesheet">
     <link href="../static/css/pages/portfolio.css" rel="stylesheet">
@@ -10,32 +10,67 @@
 <body>
     <header class="header-banner">
         <h1>📫 Contacto</h1>
-        <p>Canales directos para colaborar o resolver dudas</p>
+        <p>Conectemos para colaborar, compartir ideas o resolver dudas</p>
     </header>
 
     <div data-partial="./header.html" data-role="navigation"></div>
 
-    <main class="container-primary">
-        <section class="section-card contact-panel">
-            <ul class="contact-list" aria-label="Enlaces de contacto">
-                <li class="contact-item">
-                    <span aria-hidden="true">📧</span>
-                    <a href="mailto:daps2005@hotmail.com" target="_blank" rel="noopener noreferrer">daps2005@hotmail.com</a>
+    <main class="container-primary contact-page">
+        <section class="section-card contact-panel contact-section" aria-labelledby="contact-title">
+            <div class="contact-intro">
+                <p class="contact-kicker">Estoy a un mensaje de distancia</p>
+                <h2 id="contact-title">¿Hablamos?</h2>
+                <p>Encuéntrame en estos canales profesionales y comunidades de desarrollo.</p>
+            </div>
+
+            <ul class="contact-list" aria-label="Canales de contacto">
+                <li>
+                    <a class="contact-item" href="mailto:daps2005@hotmail.com">
+                        <span class="contact-icon" aria-hidden="true">✉</span>
+                        <span class="contact-copy">
+                            <span class="contact-label">Correo electrónico</span>
+                            <strong>daps2005@hotmail.com</strong>
+                            <span class="contact-description">Para consultas y colaboraciones</span>
+                        </span>
+                        <span class="contact-arrow" aria-hidden="true">↗</span>
+                    </a>
                 </li>
-                <li class="contact-item">
-                    <span aria-hidden="true">💼</span>
-                    <a href="https://www.linkedin.com/in/daniel-palacios-a5a2a4249" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <li>
+                    <a class="contact-item" href="https://www.linkedin.com/in/daniel-palacios-a5a2a4249" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-icon" aria-hidden="true">in</span>
+                        <span class="contact-copy">
+                            <span class="contact-label">LinkedIn</span>
+                            <strong>Perfil profesional</strong>
+                            <span class="contact-description">Conectemos y compartamos experiencias</span>
+                        </span>
+                        <span class="contact-arrow" aria-hidden="true">↗</span>
+                    </a>
                 </li>
-                <li class="contact-item">
-                    <span aria-hidden="true">💻</span>
-                    <a href="https://www.hackerrank.com/profile/erdanielmarciano" target="_blank" rel="noopener noreferrer">HackerRank</a>
+                <li>
+                    <a class="contact-item" href="https://www.hackerrank.com/profile/erdanielmarciano" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-icon" aria-hidden="true">⌘</span>
+                        <span class="contact-copy">
+                            <span class="contact-label">HackerRank</span>
+                            <strong>Retos de programación</strong>
+                            <span class="contact-description">Práctica y resolución de problemas</span>
+                        </span>
+                        <span class="contact-arrow" aria-hidden="true">↗</span>
+                    </a>
                 </li>
-                <li class="contact-item">
-                    <span aria-hidden="true">🧠</span>
-                    <a href="https://www.codewars.com/users/leined18" target="_blank" rel="noopener noreferrer">CodeWars</a>
+                <li>
+                    <a class="contact-item" href="https://www.codewars.com/users/leined18" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-icon" aria-hidden="true">⚔</span>
+                        <span class="contact-copy">
+                            <span class="contact-label">Codewars</span>
+                            <strong>Katas y desafíos</strong>
+                            <span class="contact-description">Aprendizaje continuo con código</span>
+                        </span>
+                        <span class="contact-arrow" aria-hidden="true">↗</span>
+                    </a>
                 </li>
             </ul>
-            <small>Referencia interna: <b>contact.html</b>. Cada enlace abre en una pestaña nueva.</small>
+
+            <p class="contact-note">Abre cada perfil para conocer más sobre mi trabajo y actividad técnica.</p>
         </section>
     </main>
 
