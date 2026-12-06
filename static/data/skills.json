@@ -7,6 +7,11 @@
       "items": []
     },
     {
+      "id": "java",
+      "name": "Java",
+      "items": []
+    },
+    {
       "id": "css",
       "name": "CSS3",
       "items": []
@@ -29,11 +34,6 @@
     {
       "id": "python",
       "name": "Python",
-      "items": []
-    },
-    {
-      "id": "java",
-      "name": "Java",
       "items": []
     },
     {
@@ -74,12 +74,6 @@
         {
           "name": "MySQL",
           "link": "https://www.mysql.com/",
-          "logoLink": null,
-          "color": "#3498db"
-        },
-        {
-          "name": "MongoDB",
-          "link": "https://www.mongodb.com/",
           "logoLink": null,
           "color": "#3498db"
         }
