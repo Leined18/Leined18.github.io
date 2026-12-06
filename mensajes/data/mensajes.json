@@ -1,0 +1,53 @@
+{
+  "messages": [
+    {
+      "id": "mario-alonso-puig",
+      "name": "Mario Alonso Puig",
+      "kind": "persona",
+      "theme": "Potencial y cambio",
+      "text": "La siguiente capacidad que descubras puede estar al otro lado de una pregunta que aún no te has atrevido a explorar."
+    },
+    {
+      "id": "yokoi-kenji",
+      "name": "Yokoi Kenji",
+      "kind": "persona",
+      "theme": "Disciplina y constancia",
+      "text": "La disciplina avanza en silencio: sus pequeños pasos terminan hablando por ella."
+    },
+    {
+      "id": "brian-tracy",
+      "name": "Brian Tracy",
+      "kind": "persona",
+      "theme": "Objetivos y acción",
+      "text": "Convierte una meta en acciones concretas y repítelas con constancia; el progreso también se construye en el calendario."
+    },
+    {
+      "id": "naruto-uzumaki",
+      "name": "Naruto Uzumaki",
+      "kind": "personaje",
+      "theme": "Perseverancia y vínculos",
+      "text": "Un tropiezo puede cambiar tu ritmo, no el rumbo que eliges. Inténtalo otra vez y cuida a quienes avanzan contigo."
+    },
+    {
+      "id": "izuku-midoriya",
+      "name": "Izuku Midoriya (Deku)",
+      "kind": "personaje",
+      "theme": "Valentía y ayuda",
+      "text": "No siempre hace falta sentirse preparado para hacer lo correcto: empieza ayudando con lo que tienes."
+    },
+    {
+      "id": "okabe-rintarou",
+      "name": "Okabe Rintarou",
+      "kind": "personaje",
+      "theme": "Curiosidad y resiliencia",
+      "text": "Cuando el plan falla, observa las señales, prueba otra hipótesis y protege aquello que más importa."
+    },
+    {
+      "id": "monkey-d-luffy",
+      "name": "Monkey D. Luffy",
+      "kind": "personaje",
+      "theme": "Libertad y amistad",
+      "text": "La aventura vale más cuando eliges tu rumbo y compartes el viaje con quienes confían en ti."
+    }
+  ]
+}

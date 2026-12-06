@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mensajes y reflexiones originales sobre aprendizaje, disciplina, valentía y aventura.">
+    <title>Mensajes | Leined World</title>
+    <link rel="stylesheet" href="../static/css/styles.css">
+    <link rel="stylesheet" href="./static/css/mensajes.css">
+</head>
+<body>
+    <header class="header-banner">
+        <h1>✉ Mensajes</h1>
+        <p>Pequeñas ideas para acompañar grandes misiones</p>
+    </header>
+
+    <div class="nav-shell">
+        <nav class="primary-nav" aria-label="Secciones principales">
+            <a href="../index.html">Inicio</a>
+            <a href="../portfolio/">Portfolio</a>
+            <a href="./" class="active" aria-current="page">Mensajes</a>
+        </nav>
+    </div>
+
+    <main class="container-primary messages-page">
+        <section class="messages-hero" aria-labelledby="messages-title">
+            <p class="messages-eyebrow">Colección de reflexiones</p>
+            <h2 id="messages-title">Ideas que te ponen en movimiento</h2>
+            <p>Mensajes originales inspirados en valores e ideas generales asociados a estas personas y personajes; no son citas textuales.</p>
+            <span class="messages-ornament" aria-hidden="true">✦</span>
+        </section>
+
+        <section class="messages-collection" aria-label="Colección de mensajes">
+            <div class="messages-toolbar">
+                <p id="messages-count" role="status" aria-live="polite">Cargando mensajes…</p>
+                <label class="messages-search">
+                    <span aria-hidden="true">⌕</span>
+                    <span class="visually-hidden">Buscar por nombre, tema o mensaje</span>
+                    <input id="message-search" type="search" placeholder="Buscar mensajes…" autocomplete="off">
+                </label>
+            </div>
+
+            <div class="message-grid" id="message-grid" aria-live="polite" aria-busy="true"></div>
+            <p class="messages-empty" id="messages-empty" hidden>No hay mensajes que coincidan con la búsqueda.</p>
+            <p class="messages-error" id="messages-error" role="alert" hidden>No se pudieron cargar los mensajes. Inténtalo de nuevo más tarde.</p>
+        </section>
+    </main>
+
+    <div data-partial="../portfolio/footer.html"
+         data-role="footer"
+         data-footer-text="&copy; 2025 Leined World. Mensajes para aprender, crear y seguir avanzando."></div>
+
+    <script src="../static/js/layout.js"></script>
+    <script src="../static/js/header.js"></script>
+    <script type="module" src="./static/js/mensajes.js"></script>
+</body>
+</html>

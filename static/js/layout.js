@@ -13,7 +13,8 @@
         { href: './other-projects.html', label: 'Other Projects' },
         { href: './skills.html', label: 'Skills' },
         { href: './stats.html', label: 'GitHub Stats' },
-        { href: './contact.html', label: 'Contact' }
+        { href: './contact.html', label: 'Contact' },
+        { href: '../mensajes/', label: 'Mensajes' }
     ];
 
     function loadPartials() {

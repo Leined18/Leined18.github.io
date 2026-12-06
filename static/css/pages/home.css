@@ -25,3 +25,196 @@
   margin: 0 auto 2rem;
   width: min(320px, 80vw);
 }
+
+.learning-letter {
+  width: min(100%, 560px);
+  margin: 0 auto 1.75rem;
+}
+
+.letter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(165, 180, 252, 0.28);
+  border-radius: var(--radius-md);
+  background: linear-gradient(120deg, rgba(99, 102, 241, 0.2), rgba(59, 130, 246, 0.1));
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.2);
+  color: var(--color-primary-contrast);
+  cursor: pointer;
+  list-style: none;
+  text-align: left;
+  transition: transform var(--transition-base), border-color var(--transition-base), background var(--transition-base), box-shadow var(--transition-base);
+}
+
+.letter-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.letter-toggle::marker {
+  content: "";
+}
+
+.letter-toggle:hover,
+.letter-toggle:focus-visible,
+.learning-letter[open] .letter-toggle {
+  transform: translateY(-2px);
+  border-color: rgba(165, 180, 252, 0.62);
+  background: linear-gradient(120deg, rgba(99, 102, 241, 0.3), rgba(59, 130, 246, 0.16));
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+}
+
+.letter-toggle:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+.letter-icon {
+  display: grid;
+  flex: 0 0 2.7rem;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid rgba(191, 219, 254, 0.24);
+  border-radius: 0.85rem;
+  background: rgba(15, 23, 42, 0.28);
+  color: #dbeafe;
+  font-size: 1.25rem;
+}
+
+.letter-toggle-copy {
+  display: grid;
+  flex: 1;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.letter-toggle-copy strong {
+  font-size: 0.95rem;
+}
+
+.letter-toggle-copy small {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.letter-close-label {
+  display: none;
+}
+
+.learning-letter[open] .letter-open-label {
+  display: none;
+}
+
+.learning-letter[open] .letter-close-label {
+  display: inline;
+}
+
+.letter-toggle-arrow {
+  color: #c7d2fe;
+  font-size: 1.3rem;
+  transition: transform 0.35s ease;
+}
+
+.learning-letter[open] .letter-toggle-arrow {
+  transform: rotate(180deg);
+}
+
+.letter-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: grid-template-rows 0.45s ease, margin-top 0.45s ease, opacity 0.3s ease, transform 0.45s ease;
+}
+
+.learning-letter[open] .letter-content {
+  grid-template-rows: 1fr;
+  margin-top: 0.85rem;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-envelope {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0.55rem;
+  perspective: 900px;
+  border: 1px solid rgba(165, 180, 252, 0.34);
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, #45498f, #283658);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.3);
+}
+
+.letter-paper {
+  position: relative;
+  z-index: 1;
+  padding: 1.25rem clamp(1rem, 4vw, 1.65rem);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: calc(var(--radius-md) - 4px);
+  background: linear-gradient(145deg, #ffffff, #edf2ff);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  color: #1e293b;
+  text-align: left;
+  transform: perspective(900px) rotateX(-10deg) translateY(-10px);
+  transform-origin: top center;
+  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.learning-letter[open] .letter-paper {
+  transform: perspective(900px) rotateX(0) translateY(0);
+}
+
+.learning-letter .letter-paper p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.learning-letter .letter-paper .letter-label {
+  color: #4f46e5;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.letter-paper blockquote {
+  margin: 0.65rem 0;
+  color: #172554;
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.letter-flap {
+  position: absolute;
+  z-index: 2;
+  top: 0.55rem;
+  right: 0.55rem;
+  left: 0.55rem;
+  height: 3.2rem;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+  transform: rotateX(0);
+  transform-origin: top center;
+  transition: transform 0.45s ease, opacity 0.35s ease;
+  backface-visibility: hidden;
+}
+
+.learning-letter[open] .letter-flap {
+  opacity: 0;
+  transform: rotateX(-180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-toggle,
+  .letter-toggle-arrow,
+  .letter-content,
+  .letter-paper,
+  .letter-flap {
+    transition: none;
+  }
+}
