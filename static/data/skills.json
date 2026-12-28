@@ -49,7 +49,14 @@
     {
       "id": "ai",
       "name": "AI",
-      "items": []
+      "items": [
+        {
+          "name": "Claude",
+          "link": "https://claude.com/",
+          "logoLink": null,
+          "color": "#d97757"
+        }
+      ]
     },
     {
       "id": "hyperfocus",
