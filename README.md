@@ -6,7 +6,7 @@ Portafolio personal de **Danpalac** desplegado con GitHub Pages. El objetivo del
 
 ```
 .
-├── assets/                # Recursos estáticos (imágenes, logotipos)
+├── assets/                # Recursos estáticos (imágenes, logotipos, fuentes)
 ├── index.html             # Landing principal "Leined World"
 ├── portfolio/             # Sitio del portafolio (subsecciones)
 │   ├── contact.html
@@ -21,16 +21,18 @@ Portafolio personal de **Danpalac** desplegado con GitHub Pages. El objetivo del
 │   ├── css/
 │   │   ├── base.css       # Tokens y resets
 │   │   ├── layout.css     # Layout y tipografía común
-│   │   ├── components/    # Buttons, cards, tables...
+│   │   ├── components/    # Buttons, cards, tables, showcase...
 │   │   ├── pages/         # Estilos específicos (home, portfolio)
 │   │   ├── proyects.css   # Ajustes puntuales de la tabla 42
 │   │   └── styles.css     # Agregador de los módulos anteriores
 │   ├── data/
-│   │   └── projects.json  # Fuente de datos para 42 Projects
+│   │   ├── projects.json  # Fuente de datos para 42 Projects
+│   │   └── vitatools.json # Familias y módulos del proyecto destacado
 │   └── js/
 │       ├── header.js      # Punto de entrada que inicializa los parciales
 │       ├── layout.js      # Loader de parciales (header/footer)
-│       └── projects.js    # Render dinámico de la tabla de proyectos
+│       ├── projects.js    # Render dinámico de la tabla de proyectos
+│       └── showcase.js    # Proyecto destacado con módulos desplegables
 └── README.md
 ```
 
@@ -38,6 +40,7 @@ Portafolio personal de **Danpalac** desplegado con GitHub Pages. El objetivo del
 
 - **Layout modular**: separamos tokens, layout, componentes reutilizables y estilos por página para facilitar la evolución.
 - **Datos desacoplados**: los proyectos del cursus se gestionan desde `static/data/projects.json`.
+- **Proyecto destacado**: los módulos de VitaTools salen de `static/data/vitatools.json`. Al hacer público un repositorio, cambia su `"public": false` a `true` y el candado pasa a ser un enlace al código. Un módulo nuevo es una entrada más: el arco reparte las piezas solo.
 - **Parciales reutilizables**: `portfolio/header.html` y `portfolio/footer.html` se inyectan dinámicamente mediante `static/js/layout.js`.
 - **Accesibilidad**: elementos con etiquetas semánticas, formularios etiquetados y estados de foco consistentes.
 
