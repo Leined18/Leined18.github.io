@@ -7,7 +7,7 @@
 }
 
 .showcase {
-  --sc-night: #120f24;
+  --sc-night: #1a1534;
   --sc-text: #f6f2ff;
   --sc-muted: #c9bfe8;
   --sc-line: rgb(255 255 255 / 14%);
@@ -19,8 +19,7 @@
   --sc-ease: cubic-bezier(0.22, 0.9, 0.28, 1);
   --sc-open: 620ms;
 
-  max-width: 1000px;
-  margin: 2.5rem auto;
+  border: 1px solid rgb(255 255 255 / 14%);
   border-radius: 28px;
   background: var(--sc-night);
   box-shadow: var(--shadow-hard);
@@ -42,10 +41,6 @@
 .showcase :focus-visible {
   outline: 2px solid var(--sc-focus);
   outline-offset: 3px;
-}
-
-.showcase [hidden] {
-  display: none;
 }
 
 .showcase h3,
@@ -487,13 +482,4 @@
 
 @keyframes showcase-float {
   50% { translate: 0 -7px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .showcase *,
-  .showcase *::before,
-  .showcase *::after {
-    animation: none !important;
-    transition: none !important;
-  }
 }

@@ -1,0 +1,109 @@
+/* Habilidades por grupos. Las que tienen tecnologías dentro se despliegan. */
+.skill-group {
+  display: grid;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.skill-group h2 {
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.1rem clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.skill-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: 1.2;
+}
+
+.skill-icon {
+  width: 0.72em;
+  height: 0.72em;
+  background: var(--color-muted);
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.skill-list summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.skill-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.skill-sign {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  color: var(--color-accent);
+}
+
+.skill-sign::before,
+.skill-sign::after {
+  position: absolute;
+  inset: 7px 0;
+  background: currentcolor;
+  content: "";
+  transition: transform 300ms var(--ease);
+}
+
+.skill-sign::after {
+  transform: rotate(90deg);
+}
+
+[open] .skill-sign::after {
+  transform: rotate(0deg);
+}
+
+.skill-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 0.75rem 0;
+  animation: skill-in 350ms var(--ease);
+}
+
+.skill-tools a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 40px;
+  font-size: 1.15rem;
+}
+
+.skill-tools .skill-icon {
+  width: 1.25em;
+  height: 1.25em;
+  background: var(--tool-color, var(--color-muted));
+}
+
+@keyframes skill-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (width >= 900px) {
+  .skill-group {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .skill-group h2 {
+    padding-top: 0.8rem;
+  }
+}

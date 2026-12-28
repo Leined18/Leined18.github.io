@@ -1,3 +1,5 @@
+import { el, loadJson } from "../../../static/js/dom.js";
+
 const DATA_URL = new URL("../../data/mensajes.json", import.meta.url);
 
 const grid = document.querySelector("#message-grid");
@@ -31,44 +33,12 @@ function validateData(data) {
     return data.messages;
 }
 
-function createMessageCard(message) {
-    const card = document.createElement("article");
-    card.className = "message-card";
-    card.dataset.messageId = message.id;
-
-    const header = document.createElement("div");
-    header.className = "message-card-header";
-
-    const name = document.createElement("h3");
-    name.textContent = message.name;
-
-    const kind = document.createElement("span");
-    kind.className = "message-kind";
-    kind.textContent = message.kind === "persona" ? "Persona" : "Personaje";
-
-    header.append(name, kind);
-
-    const theme = document.createElement("p");
-    theme.className = "message-theme";
-    theme.textContent = message.theme;
-
-    const text = document.createElement("blockquote");
-    text.textContent = `“${message.text}”`;
-
-    const footer = document.createElement("div");
-    footer.className = "message-card-footer";
-
-    const mark = document.createElement("span");
-    mark.setAttribute("aria-hidden", "true");
-    mark.textContent = "✦";
-
-    const attribution = document.createElement("span");
-    attribution.textContent = "Reflexión original";
-
-    footer.append(mark, attribution);
-    card.append(header, theme, text, footer);
-
-    return card;
+function createMessage(message) {
+    return el("article", "message",
+        el("div", "",
+            el("h2", "", message.name),
+            el("p", "", message.theme)),
+        el("blockquote", "", message.text));
 }
 
 function renderMessages() {
@@ -79,7 +49,7 @@ function renderMessages() {
         return searchableText.includes(query);
     });
 
-    grid.replaceChildren(...filteredMessages.map(createMessageCard));
+    grid.replaceChildren(...filteredMessages.map(createMessage));
     count.textContent = query
         ? `${filteredMessages.length} de ${messages.length} mensajes`
         : `${messages.length} mensajes`;
@@ -89,13 +59,7 @@ function renderMessages() {
 }
 
 async function loadMessages() {
-    const response = await fetch(DATA_URL);
-    if (!response.ok) {
-        throw new Error(`No se pudieron cargar los mensajes: ${response.status}`);
-    }
-
-    const data = await response.json();
-    messages = validateData(data);
+    messages = validateData(await loadJson(DATA_URL));
     renderMessages();
 }
 

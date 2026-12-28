@@ -3,60 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leined World</title>
+  <title>Leined World | Danpalac</title>
+  <meta name="description" content="Leined World: proyectos, retos técnicos e ideas de Danpalac.">
+  <meta name="theme-color" content="#120f24">
+  <link rel="icon" href="./assets/fox.jpeg">
+  <link rel="preload" href="./assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./static/css/styles.css">
   <link rel="stylesheet" href="./static/css/pages/home.css">
 </head>
 <body>
-  <header class="header-banner">
-    <h1>🌐 Leined World</h1>
-    <p>Explora mis proyectos y más</p>
-  </header>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div data-partial="./portfolio/header.html"></div>
 
-  <div class="nav-shell">
-    <nav class="primary-nav" aria-label="Secciones principales">
-      <a href="./" class="active">Inicio</a>
-      <a href="./portfolio/">Portfolio</a>
-      <a href="./mensajes/">Mensajes</a>
-    </nav>
-  </div>
+  <main id="contenido">
+    <section class="world">
+      <div class="fox"><img src="./assets/fox.jpeg" alt="Un zorro con los ojos cerrados" width="368" height="368"></div>
+      <h1>Leined World</h1>
+      <div class="world-foot">
+        <p class="lead">Soy Danpalac. Aquí guardo mis proyectos, los retos técnicos que me hacen avanzar y alguna idea para el camino.</p>
+        <a class="button" href="./portfolio/">Ver portfolio</a>
+      </div>
+    </section>
 
-  <main class="container-primary">
-    <section class="home-hero">
-      <img src="./assets/fox.jpeg" alt="Ilustración del universo Leined" loading="lazy">
-      <h2>¡Bienvenido a Leined World!</h2>
-      <p>Este es el punto de partida para explorar ideas, proyectos y retos técnicos. Accede al portafolio para descubrir las áreas de trabajo más destacadas.</p>
-      <details class="learning-letter">
-        <summary class="letter-toggle">
-          <span class="letter-icon" aria-hidden="true">✉</span>
-          <span class="letter-toggle-copy">
-            <strong class="letter-open-label">Abre tu próxima misión</strong>
-            <strong class="letter-close-label">Cerrar mensaje</strong>
-            <small>Una idea para seguir aprendiendo</small>
-          </span>
-          <span class="letter-toggle-arrow" aria-hidden="true">⌄</span>
-        </summary>
-        <div class="letter-content">
-          <div class="letter-envelope">
-            <div class="letter-paper">
-              <p class="letter-label">FILOSOFÍA 42 · MISIÓN 01</p>
-              <blockquote>«Cada reto es una misión: experimenta, aprende y sube de nivel.»</blockquote>
-              <p>Convierte la curiosidad en proyectos, los errores en experiencia y cada avance en el comienzo del siguiente nivel.</p>
-            </div>
-            <span class="letter-flap" aria-hidden="true"></span>
-          </div>
+    <section class="section" aria-label="Próxima misión">
+      <details class="letter">
+        <summary>Tu próxima misión</summary>
+        <div class="letter-paper">
+          <blockquote>«Cada reto es una misión: experimenta, aprende y sube de nivel.»</blockquote>
+          <p>Convierte la curiosidad en proyectos, los errores en experiencia y cada avance en el comienzo del siguiente nivel.</p>
         </div>
       </details>
-      <a class="button" href="./portfolio/">
-        <span aria-hidden="true">🔍</span>
-        Ver Portfolio
-      </a>
     </section>
   </main>
 
-  <div data-partial="./portfolio/footer.html" data-role="footer" data-footer-text="&copy; 2025 Leined World. Todos los derechos reservados."></div>
+  <div data-partial="./portfolio/footer.html"></div>
 
-  <script src="./static/js/layout.js"></script>
-  <script src="./static/js/header.js"></script>
+  <script type="module" src="./static/js/layout.js"></script>
 </body>
 </html>

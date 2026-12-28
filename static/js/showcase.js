@@ -3,6 +3,7 @@
  * Lee los módulos del JSON indicado en data-showcase, los coloca en el arco y, al abrir,
  * lleva cada pieza desde el arco hasta su sitio en la lista.
  */
+import { el, link, loadJson } from './dom.js';
 
 const FLIGHT = { duration: 720, stagger: 55, easing: 'cubic-bezier(0.22, 0.9, 0.28, 1)' };
 const LOCK_ICON = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3';
@@ -16,7 +17,7 @@ async function initShowcase(root) {
     const panel = root.querySelector('[data-showcase-panel]');
 
     try {
-        const project = await loadProject(root.dataset.showcase);
+        const project = await loadJson(new URL(root.dataset.showcase, document.baseURI));
         const slots = renderPanel(root.querySelector('[data-showcase-content]'), project);
         const pieces = renderPieces(root.querySelector('[data-showcase-pieces]'), project.families);
 
@@ -28,24 +29,7 @@ async function initShowcase(root) {
     }
 }
 
-async function loadProject(source) {
-    const response = await fetch(new URL(source, document.baseURI));
-    if (!response.ok) {
-        throw new Error(`No se pudieron cargar los módulos: ${response.status}`);
-    }
-    return response.json();
-}
-
 /* ---------- Render ---------- */
-
-function el(tag, className, ...children) {
-    const node = document.createElement(tag);
-    if (className) {
-        node.className = className;
-    }
-    node.append(...children.filter(Boolean));
-    return node;
-}
 
 function icon(path) {
     const ns = 'http://www.w3.org/2000/svg';
@@ -61,11 +45,9 @@ function icon(path) {
 function externalLink(url, text, context) {
     const arrow = el('span', '', '↗');
     arrow.setAttribute('aria-hidden', 'true');
-    const link = el('a', 'showcase-link', text, el('span', 'visually-hidden', ` ${context}`), arrow);
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    return link;
+    const node = link(url, text, el('span', 'visually-hidden', ` ${context}`), arrow);
+    node.className = 'showcase-link';
+    return node;
 }
 
 /** Título con un candado si su código es privado. El significado del candado se explica una vez, al pie. */

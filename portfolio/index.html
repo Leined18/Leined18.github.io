@@ -2,98 +2,66 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Portafolio | Danpalac</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="../static/css/styles.css" rel="stylesheet">
-  <link href="../static/css/pages/portfolio.css" rel="stylesheet">
+  <title>Portfolio | Danpalac</title>
+  <meta name="description" content="Portfolio de Danpalac, desarrollador de software formado en 42 Madrid.">
+  <meta name="theme-color" content="#120f24">
+  <link rel="icon" href="../assets/fox.jpeg">
+  <link rel="preload" href="../assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../static/css/styles.css">
+  <link rel="stylesheet" href="../static/css/pages/portfolio.css">
 </head>
 <body>
-  <header class="header-banner">
-    <h1>🦊 Hola, soy Danpalac</h1>
-    <p>Portafolio técnico, retos 42 y proyectos personales</p>
-  </header>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div data-partial="./header.html"></div>
 
-  <div data-partial="./header.html" data-role="navigation"></div>
-
-  <main class="portfolio-landing">
-    <section class="home-hero" aria-labelledby="home-title">
-      <div class="home-hero-copy">
-        <p class="home-kicker">Desarrollo de software · 42 Madrid</p>
-        <h2 id="home-title">Ideas que se convierten en proyectos.</h2>
-        <p>Un espacio para compartir mi recorrido, experimentar con nuevas tecnologías y seguir aprendiendo con cada reto.</p>
-        <div class="home-actions">
-          <a class="home-cta" href="./core-projects.html">
-            Explorar proyectos
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a class="home-back-link" href="../index.html">
-            <span aria-hidden="true">←</span>
-            Volver a Leined World
-          </a>
-        </div>
-      </div>
-      <div class="home-hero-mark" aria-hidden="true">
-        <span>42</span>
-        <small>BUILD · LEARN · REPEAT</small>
-      </div>
+  <main id="contenido">
+    <section class="hero">
+      <div class="fox"><img src="../assets/fox.jpeg" alt="Un zorro con los ojos cerrados" width="368" height="368"></div>
+      <h1>Ideas que<br> se convierten<br> en proyectos</h1>
+      <p class="lead">Soy Danpalac, desarrollador de software formado en 42 Madrid. Aquí están mis proyectos y lo que aprendo con cada reto.</p>
+      <a class="button" href="./other-projects.html">Ver proyectos</a>
     </section>
 
-    <div class="badge-stack" role="list" aria-label="Indicadores de actividad en GitHub">
-      <div class="badge-card" role="listitem">
-        <span>Visitas al perfil</span>
-        <img src="https://komarev.com/ghpvc/?username=Leined18&style=flat-square&color=0ea5e9&label=Profile+Views" alt="Visitas al perfil de GitHub" loading="lazy" decoding="async">
-        <span class="badge-unavailable" role="status" hidden>Indicador temporalmente no disponible</span>
-      </div>
-      <div class="badge-card" role="listitem">
-        <span>Commits del último mes</span>
-        <img src="https://img.shields.io/github/commit-activity/m/Leined18/Leined18.github.io?label=Commits%20%2F%20mes&color=6366f1&style=flat-square" alt="Commits del último mes" loading="lazy" decoding="async">
-        <span class="badge-unavailable" role="status" hidden>Indicador temporalmente no disponible</span>
-      </div>
-    </div>
-
-    <section class="home-sections" aria-labelledby="portfolio-links-title">
-      <div class="home-section-heading">
-        <p class="home-kicker">Explora el portafolio</p>
-        <h2 id="portfolio-links-title">Un recorrido por mi trabajo</h2>
-        <p>Proyectos, habilidades y formas de conectar conmigo.</p>
-      </div>
-
-      <nav class="card-grid portfolio-links" aria-label="Secciones del portafolio">
-        <a class="card-tile" href="./core-projects.html">
-          <span class="tile-icon" aria-hidden="true">42</span>
-          <h2>Proyectos 42</h2>
-          <span>Mi recorrido en el cursus</span>
-        </a>
-        <a class="card-tile" href="./other-projects.html">
-          <span class="tile-icon" aria-hidden="true">✦</span>
-          <h2>Proyectos personales</h2>
-          <span>Experimentos e ideas nuevas</span>
-        </a>
-        <a class="card-tile" href="./skills.html">
-          <span class="tile-icon" aria-hidden="true">⌘</span>
-          <h2>Habilidades</h2>
-          <span>Lenguajes y herramientas</span>
-        </a>
-        <a class="card-tile" href="./contact.html">
-          <span class="tile-icon" aria-hidden="true">↗</span>
-          <h2>Contacto</h2>
-          <span>Hablemos de colaboración</span>
-        </a>
-      </nav>
+    <section class="section" aria-labelledby="recorrido">
+      <h2 id="recorrido">Un recorrido por mi trabajo</h2>
+      <ul class="rows">
+        <li class="row">
+          <span class="row-name"><a href="./other-projects.html#vitatools">VitaTools</a></span>
+          <span class="row-detail">Un solo acceso a mis apps de salud y hogar</span>
+          <span class="row-end" aria-hidden="true">→</span>
+        </li>
+        <li class="row">
+          <span class="row-name"><a href="./core-projects.html">Proyectos de 42</a></span>
+          <span class="row-detail">Mi recorrido en el cursus, nivel a nivel</span>
+          <span class="row-end" aria-hidden="true">→</span>
+        </li>
+        <li class="row">
+          <span class="row-name"><a href="./other-projects.html#paralelos">Proyectos paralelos</a></span>
+          <span class="row-detail">Juegos, librerías y servicios propios</span>
+          <span class="row-end" aria-hidden="true">→</span>
+        </li>
+        <li class="row">
+          <span class="row-name"><a href="./skills.html">Habilidades</a></span>
+          <span class="row-detail">Lenguajes, herramientas y forma de trabajar</span>
+          <span class="row-end" aria-hidden="true">→</span>
+        </li>
+        <li class="row">
+          <span class="row-name"><a href="./stats.html">Actividad</a></span>
+          <span class="row-detail">Lo último que he movido en GitHub</span>
+          <span class="row-end" aria-hidden="true">→</span>
+        </li>
+        <li class="row">
+          <span class="row-name"><a href="./contact.html">Contacto</a></span>
+          <span class="row-detail">Correo y perfiles</span>
+          <span class="row-end" aria-hidden="true">→</span>
+        </li>
+      </ul>
     </section>
   </main>
 
-  <div data-partial="./footer.html" data-role="footer" data-footer-image="../assets/fox.jpeg" data-footer-image-alt="Ilustración de zorro" data-footer-text="&copy; 2025 Danpalac. Portafolio actualizado continuamente."></div>
+  <div data-partial="./footer.html"></div>
 
-  <script src="../static/js/layout.js"></script>
-  <script src="../static/js/header.js"></script>
-  <script>
-    document.querySelectorAll(".badge-card img").forEach((image) => {
-      image.addEventListener("error", () => {
-        image.hidden = true;
-        image.nextElementSibling.hidden = false;
-      }, { once: true });
-    });
-  </script>
+  <script type="module" src="../static/js/layout.js"></script>
 </body>
 </html>

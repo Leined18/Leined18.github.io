@@ -1,88 +1,91 @@
-
 {
-  "skills": [
+  "groups": [
     {
-      "id": "html",
-      "name": "HTML5",
-      "items": []
-    },
-    {
-      "id": "java",
-      "name": "Java",
-      "items": []
-    },
-    {
-      "id": "css",
-      "name": "CSS3",
-      "items": []
-    },
-    {
-      "id": "c",
-      "name": "C",
-      "items": []
-    },
-    {
-      "id": "cpp",
-      "name": "C++",
-      "items": []
-    },
-    {
-      "id": "javascript",
-      "name": "JavaScript",
-      "items": []
-    },
-    {
-      "id": "python",
-      "name": "Python",
-      "items": []
-    },
-    {
-      "id": "docker",
-      "name": "Docker",
-      "items": []
-    },
-    {
-      "id": "solid",
-      "name": "SOLID",
-      "items": []
-    },
-    {
-      "id": "ai",
-      "name": "AI",
-      "items": [
+      "name": "Lenguajes",
+      "skills": [
         {
-          "name": "Claude",
-          "link": "https://claude.com/",
-          "logoLink": null,
-          "color": "#d97757"
+          "name": "C",
+          "icon": "c"
+        },
+        {
+          "name": "C++",
+          "icon": "cplusplus"
+        },
+        {
+          "name": "Java",
+          "icon": "openjdk"
+        },
+        {
+          "name": "Python",
+          "icon": "python"
+        },
+        {
+          "name": "JavaScript",
+          "icon": "javascript"
         }
       ]
     },
     {
-      "id": "hyperfocus",
-      "name": "Hyperfocus",
-      "items": []
-    },
-    {
-      "id": "git",
-      "name": "Git & GitHub",
-      "items": []
-    },
-    {
-      "id": "databases",
-      "name": "Databases",
-      "items": [
+      "name": "Web",
+      "skills": [
         {
-          "name": "MariaDB",
-          "link": "https://mariadb.org/",
-          "logoLink": null,
-          "color": "#3498db"
+          "name": "HTML5",
+          "icon": "html5"
         },
         {
-          "name": "MySQL",
-          "link": "https://www.mysql.com/",
-          "logoLink": null,
-          "color": "#3498db"
+          "name": "CSS3",
+          "icon": "css"
+        }
+      ]
+    },
+    {
+      "name": "Herramientas",
+      "skills": [
+        {
+          "name": "Docker",
+          "icon": "docker"
+        },
+        {
+          "name": "Git y GitHub",
+          "icon": "git"
+        },
+        {
+          "name": "Bases de datos",
+          "icon": "database",
+          "items": [
+            {
+              "name": "MariaDB",
+              "icon": "mariadb",
+              "link": "https://mariadb.org/"
+            },
+            {
+              "name": "MySQL",
+              "icon": "mysql",
+              "link": "https://www.mysql.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Forma de trabajar",
+      "skills": [
+        {
+          "name": "SOLID"
+        },
+        {
+          "name": "Hyperfocus"
+        },
+        {
+          "name": "IA",
+          "items": [
+            {
+              "name": "Claude",
+              "icon": "claude",
+              "link": "https://claude.com/",
+              "color": "#e58a68"
+            }
+          ]
         }
       ]
     }

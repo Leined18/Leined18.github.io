@@ -1,182 +1,57 @@
-(function () {
-    const REPO_INFO = {
-        owner: 'Leined18',
-        name: 'Leined18.github.io',
-        branch: 'main'
-    };
+/* Inserta la cabecera y el pie comunes en cada página. */
 
-    const REMOTE_BASE = `https://raw.githubusercontent.com/${REPO_INFO.owner}/${REPO_INFO.name}/${REPO_INFO.branch}/`;
+const REMOTE_BASE = 'https://raw.githubusercontent.com/Leined18/Leined18.github.io/main/';
+const SITE_ROOT = new URL('../../', import.meta.url);
 
-    const NAV_ITEMS = [
-        { href: './index.html', label: 'Home' },
-        { href: './core-projects.html', label: '42 Projects' },
-        { href: './other-projects.html', label: 'Other Projects' },
-        { href: './skills.html', label: 'Skills' },
-        { href: './stats.html', label: 'GitHub Stats' },
-        { href: './contact.html', label: 'Contact' },
-        { href: '../mensajes/', label: 'Mensajes' }
-    ];
-
-    function loadPartials() {
-        const placeholders = document.querySelectorAll('[data-partial]');
-        const tasks = Array.from(placeholders).map((placeholder) => injectPartial(placeholder));
-        return Promise.all(tasks);
+document.querySelectorAll('[data-partial]').forEach(async (placeholder) => {
+    const url = new URL(placeholder.dataset.partial, document.baseURI);
+    try {
+        placeholder.innerHTML = await fetchPartial(url);
+        resolveLinks(placeholder, url);
+        bindMenu(placeholder);
+    } catch (error) {
+        console.error(error);
     }
+});
 
-    function injectPartial(placeholder) {
-        const partialPath = placeholder.dataset.partial;
-        if (!partialPath) {
-            return Promise.resolve();
-        }
-
-        return fetchPartial(partialPath)
-            .then((html) => {
-                placeholder.innerHTML = html;
-                postProcessPartial(placeholder);
-            })
-            .catch((error) => {
-                console.error(error);
-                if (!applyInlineFallback(placeholder)) {
-                    placeholder.innerHTML = '';
-                }
-            });
+/** Si el parcial local falla (por ejemplo, al abrir el archivo sin servidor), usa la copia de GitHub. */
+async function fetchPartial(url) {
+    const remote = new URL(url.href.slice(SITE_ROOT.href.length), REMOTE_BASE);
+    const response = await fetch(url).catch(() => null);
+    const valid = response?.ok ? response : await fetch(remote);
+    if (!valid.ok) {
+        throw new Error(`No se pudo cargar el parcial ${url}`);
     }
+    return valid.text();
+}
 
-    function fetchPartial(partialPath) {
-        const localUrl = new URL(partialPath, document.baseURI);
+/** Los enlaces del parcial son relativos a su carpeta, no a la página que lo incluye. */
+function resolveLinks(scope, base) {
+    scope.querySelectorAll('a[href]').forEach((anchor) => {
+        const url = new URL(anchor.getAttribute('href'), base);
+        anchor.href = url;
+        if (url.origin === location.origin && normalize(url.pathname) === normalize(location.pathname)) {
+            anchor.setAttribute('aria-current', 'page');
+        }
+    });
+}
 
-        return fetch(localUrl.toString())
-            .then((response) => {
-                if (!response.ok) {
-                    throw new Error(`No se pudo cargar el parcial ${localUrl}`);
-                }
-                return response.text();
-            })
-            .catch((originalError) => {
-                const repoPath = resolveRepoPath(partialPath);
-                if (!repoPath) {
-                    throw originalError;
-                }
+function normalize(pathname) {
+    return pathname.replace(/index\.html$/, '');
+}
 
-                const remoteUrl = new URL(repoPath, REMOTE_BASE);
-
-                return fetch(remoteUrl.toString())
-                    .then((response) => {
-                        if (!response.ok) {
-                            throw new Error(`No se pudo cargar el parcial remoto ${remoteUrl}`);
-                        }
-                        return response.text();
-                    })
-                    .catch(() => {
-                        throw originalError;
-                    });
-            });
+function bindMenu(scope) {
+    const button = scope.querySelector('.site-menu');
+    if (!button) {
+        return;
     }
+    const setOpen = (open) => button.setAttribute('aria-expanded', String(open));
 
-    function postProcessPartial(placeholder) {
-        const role = placeholder.dataset.role || '';
-        if (role === 'navigation') {
-            highlightActiveLink(placeholder);
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    scope.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            setOpen(false);
+            button.focus();
         }
-        if (role === 'footer') {
-            hydrateFooter(placeholder);
-        }
-    }
-
-    function applyInlineFallback(placeholder) {
-        const role = placeholder.dataset.role || '';
-        const template = buildFallbackTemplate(role);
-        if (!template) {
-            return false;
-        }
-
-        placeholder.innerHTML = template;
-        postProcessPartial(placeholder);
-        return true;
-    }
-
-    function buildFallbackTemplate(role) {
-        if (role === 'navigation') {
-            return `<nav class="primary-nav" aria-label="Secciones del portafolio">${NAV_ITEMS
-                .map((item) => `<a href="${item.href}">${item.label}</a>`)
-                .join('')}</nav>`;
-        }
-
-        if (role === 'footer') {
-            return '<footer class="site-footer"><img data-footer-image alt="" hidden><p data-footer-text></p><p data-footer-subtext hidden></p></footer>';
-        }
-
-        return '';
-    }
-
-    function highlightActiveLink(scope) {
-        const anchors = scope.querySelectorAll('a[href]');
-        const current = normalizePath(window.location.pathname);
-
-        anchors.forEach((anchor) => {
-            const href = anchor.getAttribute('href');
-            if (!href) {
-                return;
-            }
-            const anchorPath = normalizePath(new URL(href, window.location.href).pathname);
-            if (anchorPath === current) {
-                anchor.classList.add('active');
-            }
-        });
-    }
-
-    function hydrateFooter(scope) {
-        const footerText = scope.dataset.footerText || '';
-        const subtext = scope.dataset.footerSubtext || '';
-        const image = scope.dataset.footerImage || '';
-
-        const textNode = scope.querySelector('[data-footer-text]');
-        if (textNode) {
-            textNode.textContent = footerText;
-        }
-
-        const subtextNode = scope.querySelector('[data-footer-subtext]');
-        if (subtextNode) {
-            if (subtext) {
-                subtextNode.textContent = subtext;
-                subtextNode.hidden = false;
-            } else {
-                subtextNode.remove();
-            }
-        }
-
-        const imageNode = scope.querySelector('[data-footer-image]');
-        if (imageNode) {
-            if (image) {
-                imageNode.src = image;
-                imageNode.alt = scope.dataset.footerImageAlt || 'Decorative image';
-                imageNode.hidden = false;
-            } else {
-                imageNode.remove();
-            }
-        }
-    }
-
-    function normalizePath(pathname) {
-        let normalized = pathname.replace(/index\.html$/, '');
-        if (normalized.length > 1 && normalized.endsWith('/')) {
-            normalized = normalized.slice(0, -1);
-        }
-        return normalized || '/';
-    }
-
-    function resolveRepoPath(relativePath) {
-        const resolved = new URL(relativePath, document.baseURI).pathname;
-        const marker = `/${REPO_INFO.name}/`;
-
-        if (resolved.includes(marker)) {
-            return resolved.slice(resolved.indexOf(marker) + marker.length);
-        }
-
-        return resolved.replace(/^\//, '');
-    }
-
-    window.Layout = {
-        loadPartials
-    };
-})();
+    });
+}
