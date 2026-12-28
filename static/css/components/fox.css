@@ -1,0 +1,46 @@
+/* El zorro sale de la noche: la máscara se abre al cargar y luego respira. */
+@property --fox-light {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+.fox {
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 1;
+  overflow: hidden;
+  mask-image: radial-gradient(closest-side, #000 calc(var(--fox-light) * 0.45), transparent calc(var(--fox-light) * 0.98));
+  view-transition-name: fox;
+  animation: fox-dawn 1.8s var(--ease) backwards;
+}
+
+.fox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: fox-breathe 9s 1.8s ease-in-out infinite;
+}
+
+/* Tiñe los bordes del pelaje con la luz del atardecer */
+.fox::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, transparent 40%, rgb(92 58 170 / 60%) 88%);
+  mix-blend-mode: multiply;
+  content: "";
+}
+
+@keyframes fox-dawn {
+  from {
+    --fox-light: 12%;
+
+    opacity: 0;
+  }
+}
+
+@keyframes fox-breathe {
+  50% {
+    transform: scale(1.025);
+  }
+}

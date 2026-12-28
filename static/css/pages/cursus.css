@@ -1,0 +1,47 @@
+/* Recorrido en 42, agrupado por nivel */
+.level {
+  display: grid;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.level h2 {
+  font-size: var(--text-title);
+}
+
+.level .row-end {
+  font-variant-numeric: tabular-nums;
+}
+
+.level .row-end.is-bonus {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* Los módulos de C++ tienen su propio enlace cada uno */
+.row-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.row-parts a {
+  padding: 0.35rem 0;
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+}
+
+.row-parts a:hover {
+  color: var(--color-text);
+  text-decoration-color: currentcolor;
+}
+
+@media (width >= 900px) {
+  .level {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .level h2 {
+    padding-top: 1.1rem;
+  }
+}

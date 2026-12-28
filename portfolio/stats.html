@@ -1,117 +1,60 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Estadísticas de GitHub</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../static/css/styles.css" rel="stylesheet">
-    <link href="../static/css/pages/portfolio.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividad en GitHub | Danpalac</title>
+  <meta name="description" content="Actividad pública de Danpalac en GitHub.">
+  <meta name="theme-color" content="#120f24">
+  <link rel="icon" href="../assets/fox.jpeg">
+  <link rel="preload" href="../assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../static/css/styles.css">
+  <link rel="stylesheet" href="../static/css/pages/stats.css">
 </head>
 <body>
-    <header class="header-banner">
-        <h1>Estadísticas de GitHub</h1>
-        <p>Visualización interactiva de actividad y lenguajes principales</p>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div data-partial="./header.html"></div>
+
+  <main id="contenido">
+    <header class="page-head">
+      <h1>Actividad en GitHub</h1>
+      <p class="lead">Datos públicos, leídos de GitHub en este momento. Puedes consultar también a otra persona.</p>
     </header>
 
-    <div data-partial="./header.html" data-role="navigation"></div>
+    <form class="stats-form" data-stats-form>
+      <div>
+        <label for="username">Usuario de GitHub</label>
+        <input type="text" id="username" name="username" value="Leined18" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="39" required>
+      </div>
+      <button type="submit" class="button">Consultar</button>
+    </form>
+    <p class="notice" role="status" data-stats-message hidden></p>
 
-    <main class="container-primary">
-        <section class="section-card stats-section">
-            <div class="stats-intro">
-                <p class="stats-eyebrow">Actividad de código abierto</p>
-                <h2 id="stats-title">Resumen de GitHub</h2>
-                <p>Actividad, constancia y lenguajes presentes en los repositorios públicos.</p>
-            </div>
-
-            <form id="userForm" class="stats-form" aria-labelledby="stats-title">
-                <div class="stats-form-field">
-                    <label for="username">Usuario de GitHub</label>
-                    <input type="text" id="username" name="username" value="Leined18" autocomplete="username" maxlength="39" required>
-                </div>
-                <button type="submit" class="btn-secondary">Actualizar estadísticas</button>
-            </form>
-
-            <div class="stats-grid" id="stats">
-                <figure class="stats-card stats-card-wide">
-                    <figcaption>
-                        <h3>Actividad y contribuciones</h3>
-                        <p>Resumen de estadísticas públicas del perfil.</p>
-                    </figcaption>
-                    <img id="stats-main" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Leined18&theme=tokyonight" alt="Estadísticas públicas de GitHub" loading="lazy" decoding="async">
-                    <p class="stats-unavailable" role="status" hidden>Este servicio de estadísticas no está disponible ahora. Inténtalo más tarde.</p>
-                </figure>
-
-                <figure class="stats-card">
-                    <figcaption>
-                        <h3>Racha de contribuciones</h3>
-                        <p>Constancia de actividad en GitHub.</p>
-                    </figcaption>
-                    <img id="stats-streak" src="https://streak-stats.demolab.com?user=Leined18&theme=tokyonight" alt="Racha de contribuciones en GitHub" loading="lazy" decoding="async">
-                    <p class="stats-unavailable" role="status" hidden>Este servicio de estadísticas no está disponible ahora. Inténtalo más tarde.</p>
-                </figure>
-
-                <figure class="stats-card">
-                    <figcaption>
-                        <h3>Lenguajes de los repositorios</h3>
-                        <p>Distribución por lenguaje en los repositorios.</p>
-                    </figcaption>
-                    <img id="stats-langs" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Leined18&theme=tokyonight" alt="Distribución de lenguajes en los repositorios de GitHub" loading="lazy" decoding="async">
-                    <p class="stats-unavailable" role="status" hidden>Este servicio de estadísticas no está disponible ahora. Inténtalo más tarde.</p>
-                </figure>
-            </div>
+    <div data-stats hidden>
+      <dl class="figures" data-figures></dl>
+      <div class="stats-columns">
+        <section class="section" aria-labelledby="lenguajes">
+          <h2 id="lenguajes">Lenguajes</h2>
+          <p class="lead">Repositorios propios según su lenguaje principal.</p>
+          <ul data-languages></ul>
         </section>
-    </main>
+        <section class="section" aria-labelledby="reciente">
+          <h2 id="reciente">Lo más reciente</h2>
+          <ul class="rows" data-recent></ul>
+        </section>
+      </div>
+    </div>
 
-    <div data-partial="./footer.html" data-role="footer" data-footer-text="&copy; 2025 Danpalac. Estadísticas generadas vía servicios comunitarios."></div>
+    <div class="section stats-external">
+      <img data-stats-streak alt="Racha de contribuciones en GitHub" width="495" height="195" hidden>
+      <img src="https://img.shields.io/github/commit-activity/m/Leined18/Leined18.github.io?label=commits%20al%20mes%20en%20esta%20web&amp;color=7c5cd6&amp;labelColor=1d1838&amp;style=flat-square" alt="Commits al mes en esta web" height="24" hidden>
+      <img src="https://komarev.com/ghpvc/?username=Leined18&amp;style=flat-square&amp;color=7c5cd6&amp;label=visitas+al+perfil" alt="Visitas al perfil de GitHub" height="24" hidden>
+    </div>
+  </main>
 
-    <script src="../static/js/layout.js"></script>
-    <script src="../static/js/header.js"></script>
-    <script>
-        const statsImages = [
-            {
-                id: "stats-main",
-                url: username => `https://github-profile-summary-cards.vercel.app/api/cards/stats?username=${encodeURIComponent(username)}&theme=tokyonight`
-            },
-            {
-                id: "stats-streak",
-                url: username => `https://streak-stats.demolab.com?user=${encodeURIComponent(username)}&theme=tokyonight`
-            },
-            {
-                id: "stats-langs",
-                url: username => `https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=${encodeURIComponent(username)}&theme=tokyonight`
-            }
-        ];
+  <div data-partial="./footer.html"></div>
 
-        statsImages.forEach(({ id }) => {
-            const image = document.getElementById(id);
-            const fallback = image.nextElementSibling;
-
-            image.addEventListener("load", () => {
-                image.hidden = false;
-                fallback.hidden = true;
-            });
-
-            image.addEventListener("error", () => {
-                image.hidden = true;
-                fallback.hidden = false;
-            });
-        });
-
-        document.getElementById("userForm").addEventListener("submit", event => {
-            event.preventDefault();
-            const username = document.getElementById("username").value.trim();
-
-            if (!username) {
-                return;
-            }
-
-            statsImages.forEach(({ id, url }) => {
-                const image = document.getElementById(id);
-                image.hidden = false;
-                image.nextElementSibling.hidden = true;
-                image.src = url(username);
-            });
-        });
-    </script>
+  <script type="module" src="../static/js/layout.js"></script>
+  <script type="module" src="../static/js/stats.js"></script>
 </body>
 </html>

@@ -1,0 +1,15 @@
+/* Contacto: el correo manda, el resto acompaña */
+.contact-mail {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 0.6rem + 4.2vw, 4.2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  transition: color var(--fast);
+}
+
+.contact-mail:hover {
+  color: var(--color-accent);
+}

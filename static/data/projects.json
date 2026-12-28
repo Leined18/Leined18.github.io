@@ -1,68 +1,68 @@
 [
   {
-    "label": "📚 Libft",
+    "label": "Libft",
     "url": "https://github.com/Leined18/Libft",
     "rank": 0,
     "status": "Completed",
     "score": 125
   },
   {
-    "label": "🖨️ ft_printf",
+    "label": "ft_printf",
     "url": "https://github.com/Leined18/ft_printf",
     "rank": 1,
     "status": "Completed",
     "score": 100
   },
   {
-    "label": "📀 Born2beroot",
+    "label": "Born2beroot",
     "rank": 1,
     "status": "Completed",
     "score": 125
   },
   {
-    "label": "📜 get_next_line",
+    "label": "get_next_line",
     "url": "https://github.com/Leined18/get_next_line",
     "rank": 1,
     "status": "Completed",
     "score": 112
   },
   {
-    "label": "🎮 So_long",
+    "label": "So_long",
     "url": "https://github.com/Leined18/so_long",
     "rank": 2,
     "status": "Completed",
     "score": 125
   },
   {
-    "label": "↹ Push_swap",
+    "label": "Push_swap",
     "url": "https://github.com/Leined18/Push_swap",
     "rank": 2,
     "status": "Completed",
     "score": 125
   },
   {
-    "label": "🔗 Minitalk",
+    "label": "Minitalk",
     "url": "https://github.com/Leined18/Minitalk",
     "rank": 2,
     "status": "Completed",
     "score": 125
   },
   {
-    "label": "🍴 Philosophers",
+    "label": "Philosophers",
     "url": "https://github.com/Leined18/Philosophers",
     "rank": 3,
     "status": "Completed",
     "score": 100
   },
   {
-    "label": "🐚 Minishell",
+    "label": "Minishell",
     "url": "https://github.com/Leined18/minishell",
     "rank": 3,
     "status": "Completed",
     "score": 125
   },
   {
-    "label": "🤖 CPP Modules 00-04",
+    "label": "C++ 00-04",
     "rank": 4,
     "status": "Completed",
     "score": null,
@@ -105,21 +105,21 @@
     ]
   },
   {
-    "label": "🖧 NetPractice",
+    "label": "NetPractice",
     "url": "https://github.com/Leined18/Netpractice",
     "rank": 4,
     "status": "Completed",
     "score": 100
   },
   {
-    "label": "🔦 Cube3D",
+    "label": "Cube3D",
     "url": "https://github.com/Leined18/Cube3D",
     "rank": 4,
     "status": "Completed",
     "score": 125
   },
   {
-    "label": "🤖 CPP Modules 05-07",
+    "label": "C++ 05-07",
     "rank": 5,
     "status": "Completed",
     "score": null,
@@ -143,7 +143,7 @@
         "url": "https://github.com/Leined18/cpp-module-07",
         "rank": 5,
         "status": "Completed",
-        "score": 0
+        "score": null
       }
     ]
   },
@@ -152,6 +152,6 @@
     "url": "https://github.com/Leined18/Inception",
     "rank": 5,
     "status": "Completed",
-    "score": 0
+    "score": null
   }
 ]

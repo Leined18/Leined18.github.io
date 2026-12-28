@@ -1,63 +1,94 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Otros proyectos</title>
-    <link href="../static/css/styles.css" rel="stylesheet">
-    <link href="../static/css/pages/portfolio.css" rel="stylesheet">
-    <link href="../static/css/proyects.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos | Danpalac</title>
+  <meta name="description" content="VitaTools y otros proyectos personales de Danpalac.">
+  <meta name="theme-color" content="#120f24">
+  <link rel="icon" href="../assets/fox.jpeg">
+  <link rel="preload" href="../assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../static/css/styles.css">
+  <link rel="stylesheet" href="../static/css/components/showcase.css">
 </head>
 <body>
-    <header class="header-banner">
-        <h1>Otros Proyectos</h1>
-        <p>Selección de trabajos paralelos para explorar ideas nuevas</p>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div data-partial="./header.html"></div>
+
+  <main id="contenido">
+    <header class="page-head">
+      <h1>Proyectos</h1>
+      <p class="lead">Lo que construyo por mi cuenta, más allá del cursus.</p>
     </header>
 
-    <div data-partial="./header.html" data-role="navigation"></div>
-
-    <main class="container-primary">
-        <section class="section-card other-projects-page">
-            <div class="projects-intro">
-                <p class="projects-eyebrow">Laboratorio personal</p>
-                <h2>Proyectos paralelos</h2>
-                <p>Iniciativas personales y prototipos que exploran ideas más allá del cursus.</p>
+    <article class="showcase" id="vitatools" aria-labelledby="vitatools-title" data-showcase="../static/data/vitatools.json" data-state="closed">
+    <div class="showcase-stage">
+        <div class="showcase-copy">
+            <p class="showcase-kicker">Proyecto destacado</p>
+            <h2 id="vitatools-title" aria-label="VitaTools">vita<span class="showcase-wordmark-glow">tools</span></h2>
+            <p class="showcase-lead">Un solo acceso a apps independientes de salud y hogar. Cada una tiene su repositorio y su base de datos, y puede funcionar sola.</p>
+            <p class="showcase-stack">Angular, Spring Boot, PostgreSQL, Auth0 y Docker</p>
+            <div class="showcase-actions">
+                <a class="showcase-cta" href="https://vitatools.es" target="_blank" rel="noopener noreferrer">Visitar vitatools.es <span aria-hidden="true">↗</span></a>
+                <button class="showcase-toggle" type="button" aria-expanded="false" aria-controls="vitatools-modules" data-showcase-toggle data-label-open="Recoger módulos" hidden>
+                    <span data-showcase-label>Ver sus módulos</span>
+                    <span class="showcase-toggle-sign" aria-hidden="true"></span>
+                </button>
             </div>
-            <div class="table-shell" role="region" aria-label="Tabla de otros proyectos" tabindex="0">
-                <table class="data-table">
-                    <caption class="visually-hidden">Repositorios y descripciones de otros proyectos</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Repositorio</th>
-                            <th scope="col">Descripción breve</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><a href="https://github.com/Leined18/TacoTrouble_Game" target="_blank" rel="noopener noreferrer">TacoTrouble_Game</a></td>
-                            <td>Juego arcade en Python</td>
-                        </tr>
-                        <tr>
-                            <td><a href="https://github.com/Leined18/2-game" target="_blank" rel="noopener noreferrer">2-game</a></td>
-                            <td>Juego de lógica en JavaScript.</td>
-                        </tr>
-                        <tr>
-                            <td><a href="https://github.com/Leined18/cards-domain" target="_blank" rel="noopener noreferrer">cards_domain</a></td>
-                            <td>Librería para gestión de tarjetas generales en Java.</td>
-                        </tr>
-                        <tr>
-                            <td><a href="https://github.com/Leined18/user-service" target="_blank" rel="noopener noreferrer">user_service</a></td>
-                            <td>Microservicio independiente y reutilizable para la gestión de usuarios y autenticación.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </main>
+            <p class="showcase-error" role="status" data-showcase-error hidden>No se pudieron cargar los módulos. Puedes verlos en vitatools.es.</p>
+        </div>
+        <div class="showcase-scene" aria-hidden="true">
+            <svg viewBox="0 0 400 300">
+                <defs>
+                    <lineargradient id="vitatools-glow" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="360" y2="0">
+                        <stop offset="0" stop-color="#c9a7ff"/>
+                        <stop offset="0.55" stop-color="#ff9fd2"/>
+                        <stop offset="1" stop-color="#ffc27a"/>
+                    </lineargradient>
+                </defs>
+                <path class="showcase-arch" pathLength="1" d="M40 270A160 228 0 0 1 360 270"/>
+                <path class="showcase-mark" pathLength="1" d="M150 150 200 243 250 150"/>
+            </svg>
+            <div data-showcase-pieces></div>
+        </div>
+    </div>
+    <div class="showcase-panel" id="vitatools-modules" data-showcase-panel inert>
+        <div class="showcase-clip">
+            <div class="showcase-content" data-showcase-content></div>
+        </div>
+    </div>
+    </article>
 
-    <div data-partial="./footer.html" data-role="footer" data-footer-text="&copy; 2025 Danpalac. Proyectos en iteración constante."></div>
+    <section class="section" id="paralelos" aria-labelledby="paralelos-titulo">
+      <h2 id="paralelos-titulo">Proyectos paralelos</h2>
+      <ul class="rows">
+        <li class="row">
+          <span class="row-name"><a href="https://github.com/Leined18/TacoTrouble_Game" target="_blank" rel="noopener noreferrer">TacoTrouble_Game</a></span>
+          <span class="row-detail">Juego arcade en Python</span>
+          <span class="row-end" aria-hidden="true">↗</span>
+        </li>
+        <li class="row">
+          <span class="row-name"><a href="https://github.com/Leined18/2-game" target="_blank" rel="noopener noreferrer">2-game</a></span>
+          <span class="row-detail">Juego de lógica en JavaScript</span>
+          <span class="row-end" aria-hidden="true">↗</span>
+        </li>
+        <li class="row">
+          <span class="row-name"><a href="https://github.com/Leined18/cards-domain" target="_blank" rel="noopener noreferrer">cards_domain</a></span>
+          <span class="row-detail">Librería en Java para gestionar tarjetas</span>
+          <span class="row-end" aria-hidden="true">↗</span>
+        </li>
+        <li class="row">
+          <span class="row-name"><a href="https://github.com/Leined18/user-service" target="_blank" rel="noopener noreferrer">user_service</a></span>
+          <span class="row-detail">Microservicio reutilizable de usuarios y autenticación</span>
+          <span class="row-end" aria-hidden="true">↗</span>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-    <script src="../static/js/layout.js"></script>
-    <script src="../static/js/header.js"></script>
+  <div data-partial="./footer.html"></div>
+
+  <script type="module" src="../static/js/layout.js"></script>
+  <script type="module" src="../static/js/showcase.js"></script>
 </body>
 </html>

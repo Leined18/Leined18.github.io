@@ -6,40 +6,31 @@ Portafolio personal de **Danpalac** desplegado con GitHub Pages. El objetivo del
 
 ```
 .
-├── assets/                # Recursos estáticos (imágenes, logotipos)
-├── index.html             # Landing principal "Leined World"
-├── portfolio/             # Sitio del portafolio (subsecciones)
-│   ├── contact.html
-│   ├── core-projects.html
-│   ├── footer.html        # Parcial de footer configurable
-│   ├── header.html        # Parcial de navegación compartida
-│   ├── index.html
-│   ├── other-projects.html
-│   ├── skills.html
-│   └── stats.html
-├── static/
-│   ├── css/
-│   │   ├── base.css       # Tokens y resets
-│   │   ├── layout.css     # Layout y tipografía común
-│   │   ├── components/    # Buttons, cards, tables...
-│   │   ├── pages/         # Estilos específicos (home, portfolio)
-│   │   ├── proyects.css   # Ajustes puntuales de la tabla 42
-│   │   └── styles.css     # Agregador de los módulos anteriores
-│   ├── data/
-│   │   └── projects.json  # Fuente de datos para 42 Projects
-│   └── js/
-│       ├── header.js      # Punto de entrada que inicializa los parciales
-│       ├── layout.js      # Loader de parciales (header/footer)
-│       └── projects.js    # Render dinámico de la tabla de proyectos
-└── README.md
+├── assets/                 # Imágenes, fuentes (con su licencia) e iconos SVG
+├── index.html              # Entrada: Leined World
+├── mensajes/               # Colección de mensajes (datos, estilos y lógica propios)
+├── portfolio/              # Páginas del portfolio, con header.html y footer.html comunes
+└── static/
+    ├── css/
+    │   ├── base.css        # Tokens (color, tipografía, espacio), fuentes y reset
+    │   ├── layout.css      # Cabecera, página y pie
+    │   ├── components/     # buttons, rows (listas), fox, showcase (VitaTools)
+    │   ├── pages/          # Lo propio de cada página
+    │   └── styles.css      # Reúne lo común
+    ├── data/               # projects, skills y vitatools en JSON
+    └── js/
+        ├── dom.js          # Utilidades compartidas
+        ├── layout.js       # Inserta cabecera y pie
+        └── ...             # Un módulo por página: projects, skills, stats, showcase
 ```
 
-## Puntos clave
+## Cómo cambiar el contenido
 
-- **Layout modular**: separamos tokens, layout, componentes reutilizables y estilos por página para facilitar la evolución.
-- **Datos desacoplados**: los proyectos del cursus se gestionan desde `static/data/projects.json`.
-- **Parciales reutilizables**: `portfolio/header.html` y `portfolio/footer.html` se inyectan dinámicamente mediante `static/js/layout.js`.
-- **Accesibilidad**: elementos con etiquetas semánticas, formularios etiquetados y estados de foco consistentes.
+- **Colores, letra y espacios**: variables de `static/css/base.css`. El acento (`--color-accent`) se reserva para acciones.
+- **Proyectos de 42**: `static/data/projects.json`. Con `"score": null` se muestra «—».
+- **Habilidades**: `static/data/skills.json`. Si una lleva `items`, se despliega. `icon` es el nombre de un SVG de `assets/icons/`.
+- **VitaTools**: `static/data/vitatools.json`. Al hacer público un repositorio, cambia su `"public": false` a `true` y el candado pasa a ser un enlace al código. Un módulo nuevo es una entrada más: el arco reparte las piezas solo.
+- **Menú y pie**: `portfolio/header.html` y `portfolio/footer.html`, para todas las páginas.
 
 ## Desarrollo local
 

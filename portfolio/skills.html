@@ -1,130 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <title>Skills</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link href="../static/css/styles.css" rel="stylesheet">
-    <link href="../static/css/pages/portfolio.css" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Devicon -->
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habilidades | Danpalac</title>
+  <meta name="description" content="Lenguajes, herramientas y forma de trabajar de Danpalac.">
+  <meta name="theme-color" content="#120f24">
+  <link rel="icon" href="../assets/fox.jpeg">
+  <link rel="preload" href="../assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../static/css/styles.css">
+  <link rel="stylesheet" href="../static/css/pages/skills.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div data-partial="./header.html"></div>
 
-    <header class="header-banner">
-        <h1>💡 Skills</h1>
-        <p>Matriz de habilidades técnica y herramientas de trabajo diarias</p>
+  <main id="contenido">
+    <header class="page-head">
+      <h1>Habilidades</h1>
+      <p class="lead">Con qué construyo. Las que llevan un signo más se abren para ver qué hay dentro.</p>
     </header>
 
-    <div data-partial="./header.html" data-role="navigation"></div>
+    <div data-skills><p class="lead">Cargando habilidades…</p></div>
+  </main>
 
-    <main class="container-primary">
+  <div data-partial="./footer.html"></div>
 
-        <section class="section-card skills-section">
-
-            <div class="skills-intro">
-                <p class="skills-eyebrow">Stack y competencias</p>
-                <h2 id="skills-title">Mi matriz de habilidades</h2>
-                <p>Selecciona una habilidad para explorar las tecnologías relacionadas.</p>
-            </div>
-
-            <div class="skills-grid" role="group" aria-labelledby="skills-title">
-
-                <div class="skill-item" data-skill-id="html">
-                    <i class="fab fa-html5" style="color:#e34c26"></i>
-                    <span>HTML5</span>
-                </div>
-
-                <div class="skill-item" data-skill-id="css">
-                    <i class="fab fa-css3-alt" style="color:#1572b6"></i>
-                    <span>CSS3</span>
-                </div>
-
-                <div class="skill-item" data-skill-id="java">
-                    <i class="devicon-java-plain colored"></i>
-                    <span>Java</span>
-                </div>
-
-                <div class="skill-item" data-skill-id="docker">
-                    <i class="devicon-docker-plain colored"></i>
-                    <span>Docker</span>
-                </div>
-
-                <div class="skill-item" data-skill-id="c">
-                    <i class="devicon-c-plain colored"></i>
-                    <span>C</span>
-                </div>
-
-                <div class="skill-item" data-skill-id="cpp">
-                    <i class="devicon-cplusplus-plain colored"></i>
-                    <span>C++</span>
-                </div>
-
-                <div class="skill-item" data-skill-id="javascript">
-                    <i class="fab fa-js-square" style="color:#f7df1e"></i>
-                    <span>JavaScript</span>
-                </div>
-
-                <div class="skill-item" data-skill-id="python">
-                    <i class="fab fa-python" style="color:#3776ab"></i>
-                    <span>Python</span>
-                </div>
-
-                <div class="skill-item" data-skill-id="solid">
-                    <i class="fas fa-cubes" style="color:#8e44ad"></i>
-                    <span>SOLID</span>
-                </div>
-
-                <div class="skill-item" data-skill-id="ai">
-                    <i class="fas fa-brain" style="color:#00bcd4"></i>
-                    <span>AI</span>
-                </div>
-
-                <div class="skill-item" data-skill-id="hyperfocus">
-                    <i class="fas fa-bullseye" style="color:#e67e22"></i>
-                    <span>Hyperfocus</span>
-                </div>
-
-                <div class="skill-item" data-skill-id="git">
-                    <i class="fab fa-git-alt" style="color:#f05032"></i>
-                    <span>Git &amp; GitHub</span>
-                </div>
-
-                <div class="skill-item" data-skill-id="databases">
-                    <i class="fas fa-database" style="color:#3498db"></i>
-                    <span>Databases</span>
-                </div>
-
-            </div>
-
-            <!-- El JavaScript insertará aquí el módulo de información -->
-
-            <div id="skill-details" aria-live="polite"></div>
-
-        </section>
-
-    </main>
-
-    <div data-partial="./footer.html"
-         data-role="footer"
-         data-footer-text="&copy; 2025 Danpalac. Roadmap de habilidades en constante actualización.">
-    </div>
-
-    <script src="../static/js/layout.js"></script>
-    <script src="../static/js/header.js"></script>
-
-    <!-- Módulo de habilidades -->
-    <script type="module" src="../static/js/skills.js"></script>
-
+  <script type="module" src="../static/js/layout.js"></script>
+  <script type="module" src="../static/js/skills.js"></script>
 </body>
 </html>

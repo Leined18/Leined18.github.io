@@ -3,48 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>42 Projects</title>
+  <title>Proyectos de 42 | Danpalac</title>
+  <meta name="description" content="Proyectos completados por Danpalac en el cursus de 42 Madrid.">
+  <meta name="theme-color" content="#120f24">
+  <link rel="icon" href="../assets/fox.jpeg">
+  <link rel="preload" href="../assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../static/css/styles.css">
-  <link rel="stylesheet" href="../static/css/pages/portfolio.css">
-  <link rel="stylesheet" href="../static/css/proyects.css">
+  <link rel="stylesheet" href="../static/css/pages/cursus.css">
 </head>
 <body>
-  <header class="header-banner">
-    <h1>42 Projects</h1>
-    <p>Progresión en el cursus 42 Madrid</p>
-  </header>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div data-partial="./header.html"></div>
 
-  <div data-partial="./header.html" data-role="navigation"></div>
+  <main id="contenido">
+    <header class="page-head">
+      <h1>El cursus de 42</h1>
+      <p class="lead">Proyectos completados en 42 Madrid, nivel a nivel, con su nota. Por encima de 100 incluyen la parte bonus.</p>
+    </header>
 
-  <main class="projects-page">
-    <section class="section-card">
-      <div class="projects-intro">
-        <p class="projects-eyebrow">42 Madrid · Cursus</p>
-        <h2>Proyectos completados</h2>
-        <p>Explora el progreso, el estado y la puntuación de cada proyecto. Los nombres enlazan a sus repositorios.</p>
-      </div>
-      <div class="table-shell" role="region" aria-label="Tabla de proyectos de 42 Madrid" tabindex="0">
-        <table class="data-table" data-project-table>
-          <caption class="visually-hidden">Proyectos de 42 Madrid, nivel, estado y puntuación</caption>
-          <thead>
-            <tr>
-              <th scope="col">Proyecto</th>
-              <th scope="col">Nivel</th>
-              <th scope="col">Estado</th>
-              <th scope="col">Puntuación</th>
-            </tr>
-          </thead>
-          <tbody>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <div data-cursus aria-live="polite"><p class="lead">Cargando proyectos…</p></div>
   </main>
 
-  <div data-partial="./footer.html" data-role="footer" data-footer-text="&copy; 2025 Danpalac. Datos sincronizados manualmente tras cada milestone."></div>
+  <div data-partial="./footer.html"></div>
 
-  <script src="../static/js/layout.js"></script>
-  <script src="../static/js/header.js"></script>
-  <script src="../static/js/projects.js"></script>
+  <script type="module" src="../static/js/layout.js"></script>
+  <script type="module" src="../static/js/projects.js"></script>
 </body>
 </html>

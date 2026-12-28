@@ -1,6 +1,6 @@
-/* Aggregated modular styles for legacy references */
-@import url('./base.css');
-@import url('./layout.css');
-@import url('./components/buttons.css');
-@import url('./components/cards.css');
-@import url('./components/tables.css');
+/* Estilos comunes a todas las páginas */
+@import url("./base.css");
+@import url("./layout.css");
+@import url("./components/buttons.css");
+@import url("./components/rows.css");
+@import url("./components/fox.css");
