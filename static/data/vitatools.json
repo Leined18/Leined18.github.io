@@ -10,16 +10,10 @@
       "note": "Ayuda complementaria: no es un diagnóstico ni sustituye la consulta médica.",
       "modules": [
         {
-          "name": "Biomagnetismo",
-          "description": "Consulta de pares biomagnéticos y fichas de pacientes cifradas.",
-          "icon": "M5 3h5v8a2 2 0 0 0 4 0V3h5v8a7 7 0 0 1-14 0zM5 7.5h5M14 7.5h5",
-          "repo": { "url": "https://github.com/Leined18/healthtools-biomagnetismo", "public": false }
-        },
-        {
-          "name": "Biodecodificación",
-          "description": "Lo que simbolizan las enfermedades, según enfoques no convencionales.",
+          "name": "Biologia",
+          "description": "Explora tu cuerpo y aprende a cuidarlo.",
           "icon": "M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z",
-          "repo": { "url": "https://github.com/Leined18/healthtools-biodecodificacion", "public": false }
+          "repo": { "url": "https://github.com/Leined18/healthtools-biologia", "public": false }
         },
         {
           "name": "Psicología",
